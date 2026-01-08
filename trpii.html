@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bus Trip Listings</title>
+<style>
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+    body {
+        background: #f4f6f8;
+        color: #333;
+        padding: 20px;
+    }
+
+    
+    header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    header h1 {
+        font-size: 2rem;
+        color: #2c3e50;
+    }
+    .search-bar {
+        margin-top: 15px;
+    }
+    .search-bar input {
+        padding: 10px;
+        width: 80%;
+        max-width: 400px;
+        border: 2px solid #3498db;
+        border-radius: 5px;
+        outline: none;
+    }
+
+
+    .trip-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    
+    .trip-card {
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        position: relative;
+        transition: transform 0.3s ease;
+    }
+    .trip-card:hover {
+        transform: translateY(-5px);
+    }
+    .trip-image {
+        height: 160px;
+        background-size: cover;
+        background-position: center;
+    }
+    .trip-content {
+        padding: 15px;
+    }
+    .trip-title {
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+    .trip-info {
+        font-size: 0.9rem;
+        color: #555;
+        margin-bottom: 10px;
+    }
+    .price {
+        font-size: 1.1rem;
+        color: #27ae60;
+        font-weight: bold;
+    }
+    .seats {
+        display: inline-block;
+        padding: 4px 8px;
+        background: #f39c12;
+        color: #fff;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        margin-top: 5px;
+    }
+
+    
+    .ribbon {
+        width: 120px;
+        background: #e74c3c;
+        color: #fff;
+        text-align: center;
+        line-height: 25px;
+        position: absolute;
+        top: 15px;
+        right: -30px;
+        transform: rotate(45deg);
+        font-size: 0.8rem;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    .trip-content button{
+        color: #ff9100;
+        text-align: center;
+        border: 12px;
+        border-radius: 12px;
+        justify-items: auto;
+    }
+    .trip-content button:hover {
+
+    }
+
+    
+    @media (max-width: 500px) {
+        header h1 {
+            font-size: 1.5rem;
+        }
+        .search-bar input {
+            width: 100%;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Bus Trip Listings</h1>
+</header>
+
+<section class="trip-list">
+    
+    <div class="trip-card">
+        <div class="trip-image" style="background-image: url('trans/images/teddy-o-jtpcrnqP2Mc-unsplash.jpg');"></div>
+        <div class="trip-content">
+            <div class="trip-title">Douala → Yaoundé</div>
+            <div class="trip-info">Departure: 8:00 AM | Duration: 4h 30m</div>
+            <div class="price">8,000 XAF</div>
+           <button><a href="booking summary.html">20 sits Left</a></button>
+        </div>
+        <div class="ribbon">Popular</div>
+    </div>
+
+    
+    <div class="trip-card">
+        <div class="trip-image" style="background-image: url('trans/images/sandro-antonietti-JHMlN41jM0M-unsplash.jpg');"></div>
+        <div class="trip-content">
+            <div class="trip-title">Buea → Bamenda</div>
+            <div class="trip-info">Departure: 10:00 AM | Duration: 1h</div>
+            <div class="price">5,000 XAF</div>
+            <button><a href="booking summary.html">5 sits Left</a></button>
+        </div>
+        <div class="ribbon" style="background:#27ae60;">Discount</div>
+    </div>
+
+    
+    <div class="trip-card">
+        <div class="trip-image" style="background-image: url('trans/images/siddharth-ubxqlmH3bFk-unsplash.jpg');"></div>
+        <div class="trip-content">
+            <div class="trip-title">Bamenda → Douala</div>
+            <div class="trip-info">Departure: 6:00 AM | Duration: 6h</div>
+            <div class="price">10,000 XAF</div>
+            <button><a href="booking summary.html">10 sits Left</a></button>
+        </div>
+         <div class="ribbon" style="background:#27ae60;">People's Ride</div>
+    </div>
+     <div class="trip-card">
+        <div class="trip-image" style="background-image: url('trans/chuttersnap-kq8iWoh5-mU-unsplash (2).jpg');"></div>
+        <div class="trip-content">
+            <div class="trip-title">Bamenda → Ngoundere</div>
+            <div class="trip-info">Departure: 6:00 AM | Duration: 6h</div>
+            <div class="price">10,000 XAF</div>
+           <button><a href="booking summary.html">15 sits Left</a></button>
+        </div>
+         <div class="ribbon" style="background:#27ae60;">Free wifi</div>
+    </div>
+
+     <div class="trip-card">
+        <div class="trip-image" style="background-image: url('trans/images/jonathan-borba-T5jzpRTVF1U-unsplash (1).jpg');"></div>
+        <div class="trip-content">
+            <div class="trip-title">Bafoussam→ Douala</div>
+            <div class="trip-info">Departure: 6:00 AM | Duration: 6h</div>
+            <div class="price">10,000 XAF</div>
+            <button><a href="booking summary.html">3 sits Left</a></button>
+        </div>
+         <div class="ribbon" style="background:#27ae60;">Popular</div>
+    </div>
+
+     <div class="trip-card">
+        <div class="trip-image" style="background-image: url('trans/images/hobi-industri-C-zgN_LEKb8-unsplash.jpg');"></div>
+        <div class="trip-content">
+            <div class="trip-title">Douala → Baffoussam</div>
+            <div class="trip-info">Departure: 6:00 AM | Duration: 6h</div>
+            <div class="price">10,000 XAF</div>
+           <button><a href="booking summary.html">12 sits Left</a></button>
+        </div>
+         <div class="ribbon" style="background:#27ae60;">Classy Ride</div>
+    </div>
+
+     <div class="trip-card">
+        <div class="trip-image" style="background-image: url('trans/images/elizabeth-lies-LUP8Tnwy7Ro-unsplash.jpg');"></div>
+        <div class="trip-content">
+            <div class="trip-title">Bamenda → Yaoundé</div>
+            <div class="trip-info">Departure: 6:00 AM | Duration: 6h</div>
+            <div class="price">10,000 XAF</div>
+             <button><a href="booking summary.html">19 sits Left</a></button>
+        </div>
+         <div class="ribbon" style="background:#27ae60;">Enjoy your ride</div>
+    </div>
+
+     <div class="trip-card">
+        <div class="trip-image" style="background-image: url('trans/images/egor-litvinov-RlHI0cCNThY-unsplash.jpg');"></div>
+        <div class="trip-content">
+            <div class="trip-title">Bamenda → Ngoundere</div>
+            <div class="trip-info">Departure: 7:30 AM | Duration: 6h</div>
+            <div class="price">10,000 XAF</div>
+            <button><a href="booking summary.html">65 sits Left</a></button>
+        </div>
+         <div class="ribbon" style="background:#27ae60;">Swift ride</div>
+    </div>
+</section>
+
+</body>
+</html>

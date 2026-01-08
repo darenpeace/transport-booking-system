@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Booking Buddy</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer ></script>
+  <img src="CAM TRAVELS.png" class="header2">
+</head>
+<body>
+    <header style="color: rgb(89, 89, 253);">
+       <div class="head">
+    <a href="agency.html" class="a1">Agency registration
+    
+    </a>
+    <a href="About us" class="a2">About us</a>
+   </div>
+    </header>
+<div class="bx">
+      <h1 style="height: 50px; border-color: rgb(89, 89, 253);border-style: groove;border-radius: 3px;  background: transparent;
+  backdrop-filter: blur(10px);
+  position: absolute;left:350px;">Search Trip </h1>
+    <small style="color: rgb(45, 45, 245); text-align: center; " ><h2>Book smart .save time. easygoing</h2></small>
+</div>
+   
+
+ 
+<div class="box">
+  <form class="main">
+<h2 style="text-align: center; background-color: rgb(165, 243, 243);border-radius: 6px;">Search Trip</h2>
+
+<label>From</label>
+<input id="fromInput" type="text" placeholder="Where you are" required>
+
+<label>To</label>
+<input id="toInput" type="text" placeholder="Where Your going to" required>
+<label>Date(Date and time for Travel)</label>
+<input type="datetime-local" >
+
+<button onclick="searchTrips()">Search</button>
+<button type="reset">Reset</button>
+</div>
+
+<div id="results"></div>
+</form>
+</body>
+</html>

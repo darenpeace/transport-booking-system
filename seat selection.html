@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seat Selection</title>
+    <link rel="stylesheet" href="seat selection.css">
+    
+</head>
+<body>
+   <div class="main-container">
+    <div class="container trip-container">
+       <img src="CAM TRAVELS.png" alt=""> 
+    <h2>Bus Ticket Booking</h2>
+    <form id="trip-form">
+
+    <label for="from">From:</label>
+    <select id="from">
+        <option value="Buea">Buea</option>
+        <option value="Douala">Douala</option>
+        <option value="Yaounde">Yaounde</option>
+        <option value="Bamenda">Bamenda</option>
+        <option value="Bafoussaam">Bafoussam</option>
+        <option value="Maroua">Maroua</option>
+        <option value="Garoua">Garoua</option>
+        <option value="Ngaoundere">Ngaoundere</option>
+        <option value="Bertoua">Bertoua</option>
+        <option value="Ebolowa">Ebolowa</option>   
+   </select>
+
+   <label for="to">To:</label>
+   <select id="to">
+     <option value="Buea">Buea</option>
+     <option value="Douala">Douala</option>
+     <option value="Yaouunde">Yaounde</option>
+     <option value="Bamenda">Bamenda</option>
+     <option value="Bafoussam">Bafoussam</option>
+     <option value="Maroua">Maroua</option>
+     <option value="Garoua">Garoua</option>
+     <option value="Ngaoundere">Ngaoundere</option>
+     <option value="Bertoua">Bertoua</option>
+     <option value="Ebolowa">Ebolowa</option>
+   </select>
+
+   <label for="date">Date</label>
+   <input type="date" id="date">
+    </form>
+    </div>
+
+   
+   <div class="container seat-container">
+      <h3>Select Your Seat</h3>
+      <div class="bus-layout">
+      <!--- Seats will be generated here --->
+   </div>
+   <button id="book-btn" disabled>Book Selected Seat</button>
+   <p id="selected-seat"></p>
+    </div>
+
+   <script src="seat selection.js"></script>
+    
+</body>
+</html>

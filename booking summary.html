@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Summary</title>
+    <style>
+       /* ---------RESET & BASE------------- */
+       *{
+            box-sizing: border-box;
+        }
+        body{
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 15px;
+        }
+        .container{
+            max-width: 1100px;
+            margin: auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        /* -------- HEADINGS----------- */
+        h2{
+            color:blue;
+            border-bottom: 2px solid #e5e5e5;
+            padding-bottom: 5px;
+            font-size: 1.4rem;
+        }
+        /* ----------SECTIONS----------- */
+        .section{
+            margin-bottom: 25px;
+        }
+        /* ---------- FORMS ------------ */
+        label{
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        input, select{
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        /* ---------- GRID ---------- */
+        .row{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) xa;
+            gap: 14px;
+        }
+
+        /* ----------SUMMARY BOX-------*/
+        .summary-box{
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            font-size: 0.95rem;
+        }
+        .confirmation{
+            background: #e7f5ff;
+            border-left: 5px solid #ccc;
+            padding: 15px;
+        }
+        .confirmation strong{
+            color: black;
+        }
+        /* --------BUTTONS------- */
+        .actions{
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        button{
+            padding: 12px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            min-width: 160px;
+        }
+        .pay-btn{
+            background: #198754;
+            color: white;
+        }
+        .download-btn{
+            background: #6c757d;
+            color:white;
+        }
+        .download-btn:hover{
+              transition: 0.5s ease;
+            background-color: blue;
+        }
+        .back-btn{
+            background: #6c757d;
+            color: white;
+        }
+        .back-btn:hover{
+            transition: 0.5s ease;
+            background-color: blue;
+        }
+        button:hover{
+            opacity: 0.9;
+            
+        
+        }
+        .note{
+            font-size: 0.9rem;
+            color:#333;
+            line-height: 1.6;
+        }
+        footer{
+            text-align: center;
+            margin-top: 20px;
+            color:#666;
+            font-size: 0.8rem;
+        }
+
+        /* -----TABLET------- */
+           @media (max-width:600px){
+            body{
+                padding: 20px;
+            }
+            h2{
+                font-size: 1.4rem;
+            }
+            .row{
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .actions{
+                flex-direction:row;
+                flex-wrap: wrap;
+            }
+            button{
+                width: auto;
+                min-width: 200px;
+            }
+           }
+
+           /*-----DESKTOP-------- */
+              @media (min-width:1024px){
+                .container{
+                    padding: 25px;
+                }
+                h2{
+                    font-size: 1.6rem;
+                }
+                .row{
+                    grid-template-columns: repeat(3, 1fr);
+                }
+              }
+              </style>
+</head>
+
+<body>
+    <div class="container">
+        <!--REGISTRATION FORM-->
+        <div class="section">
+            <h2>User Registration</h2>
+            <div class="row">
+                <div>
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter full name">
+                    </div>
+                    <div>
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="+237 6XXXXXXXX">
+                        </div>
+                        <div>
+                        <label>Selected Seat(s)</label>
+                        <input type="text" placeholder="e.g A1, A2">
+                        </div>
+                        <div>
+                        <label>Email Address</label>
+                        <input type="email" placeholder="example@email.com">
+                        </div>
+            </div>
+              </div> 
+              <!--CONFIRMATION-->
+        <div class="section confirmation">
+            <h2>Booking Confirmation</h2>
+                <p><strong>Your booking is confirmed!</strong></p>
+                 <p>Booking ID:<strong id="bookingId"></strong></p>
+            </div>
+
+        <!--BOOKING CONFIRMATION-->
+        <div class="section confirmation">
+            <h2>Trip Details</h2>
+            <div class="summary-box">
+                <p><strong>Route:</strong> Yaounde -> Douala</p>
+                 <p><strong>Bus Number:</strong> BN-01</p>
+                  <p><strong>Bus Type:</strong> AC Sleeper</p>
+                   <p><strong>Estimated Duration:</strong> 4 hours 30 minutes</p>
+                    <p><strong>Major Stops:</strong> Mbalmayo, Edea</p>
+            </div>
+        </div>
+
+        <!---FARE & PAYMENT--->
+        <div class="section">
+            <h2>Fare & Payment Summary</h2>
+            <div class="summary-box">
+                 <p><strong>Base Fare:</strong> 6,000 FCFA</p>
+                  <p><strong>Payment Method:</strong> MTN Mobile Money</p>
+                   <p><strong>Payment Status:</strong><span id="paymentStatus">Pending</span></p>
+            </div>
+        </div>
+
+        <!--PAYMENT FORM-->
+        <form id="paymentForm" class="summary-box" style="margin-top: 15px;">
+            <h3 style="margin-top: 0;">Make a payment</h3>
+            <label>Payment Method</label>
+            <select id="paymentMethod" required>
+                <option value="">Select Payment Method </option>
+                <option value="card">Credit / Debit Card</option>
+                 <option value="momo">MTN Mobile Money</option>
+                  <option value="bank">Bank Transfer</option>
+            </select>
+
+
+            <!--CARD-->
+            <div id="cardFields" style="display:none;">
+                <label>Card Number</label>
+                <input type="text" placeholder="1234 5678 9012 3456" required>
+                <div class="row"></div>
+                <div>
+                    <label>Expiry</label>
+                         <input type="text" placeholder="MM/YY">
+                </div>
+                <div>
+                    <label>CVV</label>
+                <input type="password" placeholder="*****" required>
+                </div>
+            </div>
+         </div>
+
+
+         <!--MOMO-->
+                 <div id="momofields" style="display: none;">
+            <label>MTN MoMo Number</label>
+                <input type="tel" placeholder="+237 6XXXXXXXX" required>
+        </div>
+
+        <!---BANK--->
+        <div id="bankfields" style="display: none;">
+            <label>Bank Name</label>
+                <input type="text" placeholder="Transaction ID" required>
+        </div>
+        <button type="submit" class="pay-btn">Confirm Payment</button>
+    </form>
+            
+
+
+        <!--ACTION BUTTONS-->
+        <div class="section">
+            <h2>Actions</h2>
+            <div class="actions">
+                <button class="pay-btn" id="payBtn">Proceed to Payment</button>
+                            <button class="download-btn" id="downloadBtn" >Download / Print Ticket</button>
+                                        <button class="back-btn">Back to Search</button>
+            </div>
+        </div>
+    </div>
+
+        <!--IMPORTANT NOTES-->
+        <div class="section">
+            <h2>Important Notes & Terms</h2>
+            <div class="note">
+                 <p><strong>Cancellation Policy:</strong> Refunds are allowed up to 6 hours before departure.</p>
+                  <p><strong>Baggage Allowance:</strong> One medium luggage and one carry-on allowed.</p>
+                   <p><strong>Boarding Guidelines:</strong> Arrive 30 minutes early and follow agency rules.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        c 2026 Smart Bus Transport System
+    </footer>
+
+    <script>
+
+    document.getElementById("bookingId").innerText = "BN-" + Math.floor(Math.random() * 1000000);
+    /* PAYMENT LOGIC */
+
+    const paymentMethod = document.getElementById("paymentMethod");
+    const cardFields = document.getElementById("cardFields");
+    const momofields = document.getElementById("momoFields");
+    const bankfields = document.getElementById("bankfields");
+    const paymentStatus = document.getElementById("paymentStatus");
+    const downloadBtn = document.getElementById("downloadBtn");
+
+    paymentMethod.addEventListener("change", () =>{
+        cardFields.style.display = "none";
+        momofields.style.display = "none";
+        bankfields.style.display = "none";
+
+        if (paymentMethod.value === "card") cardFields.style.display = "block";
+                if (paymentMethod.value === "momo") momofields.style.display = "block";
+                        if (paymentMethod.value === "bank") bankfields.style.display = "block";
+    });
+
+    document.getElementById("paymentForm").addEventListener("submit", e =>{
+        e.preventDefault();
+        paymentStatus.textContent = "Paid";
+        paymentStatus.style.color = "green";
+        downloadBtn.style.display = "none";
+        e.target.style.display = "none";
+        alert("Payment successful");
+
+    });
+
+    </script>
+</body>
+</html>

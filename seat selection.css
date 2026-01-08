@@ -1,0 +1,130 @@
+/* Main styles */
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+    font-family: 'Times New Roman', Times, serif;
+    background: white;
+    background-image: url(BUS4.jpg);
+    background-position: center;
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 175vh;   
+}
+h2, h3{
+    color:red;
+    margin-bottom: 20px;
+}
+.main-container{
+    display: flex;
+    justify-content: space-between;
+}
+.container{
+    width: 50%;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    border: 1px solid #ddd;
+    
+}
+
+select, input, button {
+    width: 80%;
+    padding: 12px;
+    margin: 5px 0;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+select:focus, input:focus, button:focus {
+    border-color: purple;
+    outline: none;
+}
+select{
+    background-color: goldenrod;
+}
+input[type="date"] {
+    background-color: bisque;
+}
+.bus-layout{
+    display: grid;
+    grid-template-columns: repeat(5, 50px);
+    gap: 10px;
+    margin-top: 20px;
+}
+.seat{
+    width: 50px;
+    height: 50px;
+    background-color: rgb(125, 123, 123);
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    cursor: pointer;
+    border: 1px solid #666;
+}
+.seat.selected{
+    background-color: #0a0;
+    color: #fff;
+}
+.seat.booked{
+    background-color: red;
+    cursor: not-allowed;
+}
+button{
+    background-color: cadetblue;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 18px;
+    margin-top: 20px;
+}
+button:hover{
+    background-color: blue;
+}
+.selected-seat{
+    margin-top: 30px;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+label{
+    text-align: left;
+    display: block;
+    font-size: 16px;
+    margin-bottom: 6px;
+    color: white;
+}
+img{
+    width: 100px;
+    height: 15vh;
+    justify-content: left;
+}
+
+/* Media query for small screens (e.g., phones) */
+@media (max-width: 768px){
+    /* styles for small screens */
+}
+
+
+/* Media query for medium screens (e.g., tablets) */
+@media (min-width: 768px) and (max-width: 1024px){
+    /* styles for medium screens */
+}
+
+
+/* Media query for large screens (e.g., desktops) */
+@media (min-width: 1025px){
+    /* styles for large screens */
+}
+
+/* add some space for the aisle */
+.seat:nth-child(5n) {
+    margin-right: 20px;
+}

@@ -1,0 +1,164 @@
+body {
+   background-image: url('bus\ img.jpg');
+    background-position: center;
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+     
+  font-family: Arial, sans-serif;
+}
+header{
+    text-align: right;
+    width: 100%;
+    height: 40px;
+    row-gap: 100px;
+    background-color: transparent;
+    color: rgb(71, 140, 196);
+    
+    line-gap-override: 100px;
+}
+header .a1{
+  text-decoration: none;
+  width: 250px;
+  height: 50px;
+  background-color: white;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+  margin-right: 50px;
+  padding: 4px;
+  border-radius: 10px;
+  border-bottom: 2px solid rgb(80, 80, 202);
+  border-left: 2px solid rgb(80, 80, 202);
+  cursor: pointer;
+  transition: 0.5s ease;
+
+}
+header .a2{
+  text-decoration: none;
+  width: 250px;
+  height: 50px;
+  background-color: white;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+  padding: 4px;
+  border-radius: 10px;
+  border-bottom: 2px solid rgb(80, 80, 202);
+  border-left: 2px solid rgb(80, 80, 202);
+  cursor: pointer;
+  transition: 0.5s ease;
+}
+header .a1:hover{
+  transform: scale(1.2);
+}
+label{
+  color: white;
+}
+.header2{
+  background-image: url('CAM TRAVELS.png');
+  background-size: cover;
+  background-position: center;
+  float: left;
+  height: 100px;
+  width: 130px;
+  color:  rgb(246, 244, 244);
+   border-style: groove;
+   border-color:  #7373f9;;
+   background-color: #eeeef9;;
+   border-radius: 10px;
+   padding-top: 5px;
+   position: absolute ;
+   top: 6px;
+   padding: 6px;
+
+}
+h1{
+  color: rgb(23, 23, 213);
+}
+.bx{
+  width: 400px;
+  height: 100px;
+  background-color: transparent;
+  margin-left: 28%;
+}
+.box {
+  background: transparent;
+  backdrop-filter: blur(10px);
+  box-shadow: rgba(0,0,0,0.8);
+  border-style: groove;
+  border-color: rgb(80, 80, 202);
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  width: 40%;
+  position: absolute;
+  left:400px;
+  
+}
+
+input, select {
+  width: 100%;
+  height: 35px;
+  margin-bottom: 10px;
+  padding: 5px;
+  font-size: 14px;
+}
+.head{
+  
+}
+
+button {
+  padding: 10px;
+  background-color: green;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.seat-area {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.seat {
+  background-color: #ddd;
+  padding: 10px;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.seat.selected {
+  background-color: green;
+  color: white;
+}
+
+.seat.taken {
+  background-color: red;
+  color: white;
+  cursor: not-allowed;
+}
+/* Media query for small screens (e.g., phones) */
+@media (max-width: 768px){
+    /* styles for small screens */
+}
+
+
+/* Media query for medium screens (e.g., tablets) */
+@media (min-width: 768px) and (max-width: 1024px){
+    /* styles for medium screens */
+}
+
+
+/* Media query for large screens (e.g., desktops) */
+@media (min-width: 1025px){
+    /* styles for large screens */
+}
+
+/* add some space for the aisle */
+.seat:nth-child(5n) {
+    margin-right: 20px;
+}
+
+
